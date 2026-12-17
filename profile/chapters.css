@@ -1,5 +1,7 @@
 .chapter-topic {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
   margin-bottom: clamp(.85rem, 1.8vw, 1.45rem);
   color: var(--chapter-accent, var(--accent-deep));
   font: 700 .85rem/1.35 var(--body);
@@ -20,7 +22,6 @@
 }
 .about-copy { max-width: 36rem; padding: 0; }
 .about h2, .teaching h2 { margin-top: 0; font-size: clamp(2.45rem, 4.75vw, 5rem); }
-.about-heading-line { display: block; color: #39305f; }
 .about-copy h2 + p {
   margin-top: clamp(1.25rem, 2.7vw, 2.15rem);
   font: 500 clamp(1.1rem, 1.45vw, 1.35rem)/1.85 var(--song);
@@ -67,15 +68,17 @@
 .experience .text-link { color: #244b63; }
 .experience .text-link:hover { color: var(--accent-deep); }
 .experience .subhead { color: #1b4253; }
-.experience .course-list { overflow: hidden; gap: 1px; padding: 1px; border-radius: var(--media-radius); background: #c9d3d9; }
-.experience .course-list > div { padding: .75rem; background: linear-gradient(145deg, #fcfdfe, #eaf2f5); border: 0; }
-.experience .course-list dd { color: #234c6b; font-size: clamp(1.16rem, 2vw, 1.65rem); font-variant-numeric: tabular-nums; }
+.professional-courses .course-list { overflow: hidden; padding: 1px; border-radius: var(--media-radius); background: #c9bfdc; }
+.professional-courses .course-list > div { padding: .75rem; background: linear-gradient(145deg, #fcfaff, #f1ebfb); border: 0; }
+.professional-courses .course-list dd { color: #423a78; font-size: clamp(1.16rem, 2vw, 1.65rem); font-variant-numeric: tabular-nums; }
 .experience-education { padding: clamp(1rem, 2.45vw, 2.2rem); border-radius: var(--frame-radius); background: linear-gradient(146deg, #fbfdfd, #e7f0f4); }
 .experience-education .subhead { margin-bottom: .9rem; }
 .experience-education .story-date { color: #345c76; }
-.experience-honors { padding-top: clamp(1.45rem, 3.2vw, 2.55rem); border-top: 1px solid #acbfc8; }
+.experience-honors { border-top: 1px solid #acbfc8; }
+.works .chapter-topic { color: var(--light-accent); }
 
 .sport-section {
+  --chapter-accent: #cfdebd;
   background:
     radial-gradient(ellipse at 12% 10%, #3d5b4c, transparent 65%),
     linear-gradient(133deg, #243f38, #162a26 65%, #20372e);
@@ -105,7 +108,6 @@
   padding-top: clamp(2.5rem, 5vw, 5rem);
   background: radial-gradient(ellipse at 42% 38%, #e4e5f2a6, transparent 72%);
 }
-#life-title { scroll-margin-top: 1.4rem; }
 
 @media (max-width: 850px) {
   .about { grid-template-columns: 1fr; gap: 2rem; }

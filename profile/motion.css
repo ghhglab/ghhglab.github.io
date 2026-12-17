@@ -129,12 +129,6 @@
   transform-origin: left;
   transform: scaleX(max(.14,var(--section-progress, .14)));
 }
-.work-index a {
-  transition: color var(--quick);
-}
-.work-index a:hover, .work-index a:focus-visible { padding-inline: 0; }
-.work-index a > span:first-child { transition: transform 230ms var(--motion-ease); }
-.work-index a:hover > span:first-child, .work-index a:focus-visible > span:first-child { transform: translateX(.42rem); }
 .hero .button, .launch-course { box-shadow: inset 0 1px #ffffff37; }
 .preview[open] { animation: page-arrive 260ms cubic-bezier(.16,1,.3,1) both; }
 
@@ -155,7 +149,6 @@
   .work-rule > div { transform: none; }
   .light-viewport { display: none; }
   .preview[open] { animation: none; }
-  .work-index a:hover > span:first-child, .work-index a:focus-visible > span:first-child { transform: none; }
 }
 @media print {
   .light-viewport { display: none; }

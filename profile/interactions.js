@@ -1,15 +1,56 @@
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const pointer = matchMedia('(hover: hover) and (pointer: fine)');
 
-const mobileMenu = document.querySelector('.mobile-nav');
-mobileMenu?.addEventListener('click', (event) => {
-  if (event.target.closest('a')) mobileMenu.open = false;
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !mobileMenu?.open) return;
-  mobileMenu.open = false;
-  mobileMenu.querySelector('summary').focus();
-});
+const menu = document.querySelector('.section-menu');
+if (menu) {
+  const index = document.querySelector('.desktop-nav');
+  const position = document.querySelector('.chapter-position');
+  const header = menu.closest('.site-header');
+  const links = Array.from(index.querySelectorAll('[data-chapter-link]'));
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let frame;
+  let current;
+
+  function updateChapter() {
+    frame = undefined;
+    const readingLine = header.getBoundingClientRect().bottom + 24;
+    const visible = sections.findLastIndex((section) => section.getBoundingClientRect().top <= readingLine);
+    if (visible === current) return;
+    current = visible;
+    const active = links[visible];
+    position.textContent = active
+      ? `${active.firstElementChild.textContent} · ${active.lastChild.textContent}`
+      : '电子简历';
+    for (const link of header.querySelectorAll('[data-chapter-link]')) {
+      if (link.hash === active?.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function scheduleChapterUpdate() {
+    frame ??= requestAnimationFrame(updateChapter);
+  }
+
+  addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+  addEventListener('resize', scheduleChapterUpdate);
+  addEventListener('pageshow', scheduleChapterUpdate);
+  scheduleChapterUpdate();
+
+  const summary = menu.querySelector('summary');
+  menu.addEventListener('click', (event) => {
+    if (!event.target.closest('a')) return;
+    menu.open = false;
+    summary.focus({ preventScroll: true });
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    summary.focus({ preventScroll: true });
+  });
+}
 
 for (const button of document.querySelectorAll('[data-magnet]')) {
   const reset = () => { button.style.translate = ''; };
