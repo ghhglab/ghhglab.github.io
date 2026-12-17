@@ -251,7 +251,6 @@ summary::-webkit-details-marker { display: none; }
 .hero-latin { color: #d7d7de; font: 550 .85rem/1.4 var(--calligraphy); letter-spacing: .23em; }
 .hero-role { margin-top: clamp(1.2rem, 2.45vw, 2.2rem); font-size: clamp(1.15rem, 2.1vw, 1.7rem); font-weight: 670; line-height: 1.35; }
 .hero-school { margin-top: .37rem; color: #dfdcff; font-size: clamp(.76rem, 1.2vw, .95rem); }
-.hero-intro { margin-top: .75rem; max-width: 26rem; color: #e0dfe5; font-size: clamp(.89rem, 1.25vw, 1.03rem); }
 .hero-actions { margin-top: 1.35rem; }
 .hero .text-link:hover, .hero :focus-visible, .site-header :focus-visible { color: #dedcff; outline-color: #c1beff; }
 .hero-nameband {
@@ -338,7 +337,6 @@ summary::-webkit-details-marker { display: none; }
   .hero-photo { position: relative; inset: auto; width: min(79%, 21rem); height: clamp(12.3rem, 59vw, 20rem); margin-inline: auto; }
   .hero h1 { font-size: clamp(3.2rem, 14vw, 5.25rem); }
   .hero-role { margin-top: .82rem; }
-  .hero-intro { margin-top: .48rem; }
   .hero-nameband { display: none; }
   .hero-actions, .footer-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .55rem; }
   .hero-actions .button, .footer-actions .button { gap: .45rem; padding-inline: .65rem; }
