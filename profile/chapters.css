@@ -1,0 +1,123 @@
+.chapter-topic {
+  display: block;
+  margin-bottom: clamp(.85rem, 1.8vw, 1.45rem);
+  color: var(--chapter-accent, var(--accent-deep));
+  font: 700 .85rem/1.35 var(--body);
+  letter-spacing: .14em;
+}
+
+.about-section {
+  --chapter-accent: #51469c;
+  margin-top: clamp(2rem, 5vw, 5rem);
+  background:
+    radial-gradient(ellipse at 92% 8%, #d5cbe9, transparent 61%),
+    linear-gradient(118deg, #f7f2eb 14%, #eee7f4 58%, #ddd5ee);
+}
+.about {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .87fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.about-copy { max-width: 36rem; padding: 0; }
+.about h2, .teaching h2 { margin-top: 0; font-size: clamp(2.45rem, 4.75vw, 5rem); }
+.about-heading-line { display: block; color: #39305f; }
+.about-copy h2 + p {
+  margin-top: clamp(1.25rem, 2.7vw, 2.15rem);
+  font: 500 clamp(1.1rem, 1.45vw, 1.35rem)/1.85 var(--song);
+}
+.about-copy > p + p { max-width: 43ch; color: #50485a; }
+.about-copy .text-link { margin-top: 1.55rem; color: #41357e; }
+.about-copy .text-link:hover { color: var(--accent); }
+.about-photo {
+  padding: clamp(.52rem, 1.35vw, 1.15rem);
+  border-radius: var(--frame-radius);
+  background: linear-gradient(145deg, #fffcf8, #efe8f2);
+  box-shadow: 0 1.8rem 3.6rem #3c305726;
+}
+.about-photo img { width: 100%; aspect-ratio: 1.45; object-fit: cover; object-position: 52% 60%; border-radius: var(--media-radius); }
+.about-photo figcaption { padding: .58rem .1rem .06rem; color: #554e65; font-size: .8rem; }
+
+.teaching {
+  --line: #d4c6b6;
+  --chapter-accent: #75472b;
+  background:
+    radial-gradient(ellipse at 6% 0%, #eed7bf, transparent 58%),
+    linear-gradient(134deg, #f7eee2, #f7f4ed 61%, #ece0ce);
+}
+.teaching .section-head { margin-bottom: clamp(1.75rem, 3.7vw, 3.2rem); }
+.teaching-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; }
+.classroom-photo { overflow: hidden; border-radius: var(--frame-radius); background: linear-gradient(130deg, #41342f, #222629 82%); color: #f7eee2; }
+.classroom-photo img { aspect-ratio: 1.47; object-position: center 42%; }
+.classroom-photo figcaption { padding: .65rem .95rem .75rem; color: #f7eee2; }
+.teaching .story-list { padding-inline: clamp(.75rem, 1.7vw, 1.4rem); border: 1px solid var(--line); border-top: 2px solid #a16f50; border-radius: var(--frame-radius); background: linear-gradient(145deg, #fbf7ef, #f1e4d6); }
+.teaching .story:last-child { border-bottom: 0; }
+.teaching .story-date { color: #75472b; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.teaching .story-name strong { font-size: clamp(.98rem, 1.4vw, 1.17rem); }
+.teaching .story[open] > summary strong, .teaching .story summary:hover strong { color: #85512f; }
+.teaching .story-name small, .teaching .story > p { color: #63503e; }
+
+.experience {
+  --line: #c9d3d9;
+  --chapter-accent: #35596b;
+  background:
+    radial-gradient(ellipse at 90% 0%, #cbdfe8, transparent 33rem),
+    linear-gradient(159deg, #dfe9ed, #eef3f3 33rem, #f5f7f5 59rem, #f6f5ef);
+}
+.experience .section-head h2 { color: #163847; margin-top: 0; letter-spacing: -.04em; }
+.experience .text-link { color: #244b63; }
+.experience .text-link:hover { color: var(--accent-deep); }
+.experience .subhead { color: #1b4253; }
+.experience .course-list { overflow: hidden; gap: 1px; padding: 1px; border-radius: var(--media-radius); background: #c9d3d9; }
+.experience .course-list > div { padding: .75rem; background: linear-gradient(145deg, #fcfdfe, #eaf2f5); border: 0; }
+.experience .course-list dd { color: #234c6b; font-size: clamp(1.16rem, 2vw, 1.65rem); font-variant-numeric: tabular-nums; }
+.experience-education { padding: clamp(1rem, 2.45vw, 2.2rem); border-radius: var(--frame-radius); background: linear-gradient(146deg, #fbfdfd, #e7f0f4); }
+.experience-education .subhead { margin-bottom: .9rem; }
+.experience-education .story-date { color: #345c76; }
+.experience-honors { padding-top: clamp(1.45rem, 3.2vw, 2.55rem); border-top: 1px solid #acbfc8; }
+
+.sport-section {
+  background:
+    radial-gradient(ellipse at 12% 10%, #3d5b4c, transparent 65%),
+    linear-gradient(133deg, #243f38, #162a26 65%, #20372e);
+  color: #f8f5e9;
+}
+.sport {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: clamp(1.7rem, 5.7vw, 6rem);
+}
+.sport-photo { position: relative; }
+.sport-photo a { display: block; overflow: hidden; border-radius: var(--frame-radius); cursor: zoom-in; }
+.sport-photo img { aspect-ratio: 1.43; object-position: center 41%; }
+.sport-photo figcaption {
+  position: absolute;
+  inset: auto auto .75rem .75rem;
+  padding: .32rem .65rem;
+  background: #162a26;
+  color: #f2f2e5;
+  pointer-events: none;
+}
+.sport h2 { max-width: 9em; margin: 0; font-family: var(--calligraphy); letter-spacing: -.04em; font-size: clamp(2.75rem, 5.15vw, 5.15rem); }
+.sport h2 + p { margin-top: 1.15rem; color: #e1ebe4; max-width: 30em; }
+.sport .text-link { margin-top: 1.65rem; color: #e4ecba; }
+.sport .text-link:hover { color: #fff; }
+.sport :focus-visible { outline-color: #e4ecba; }
+.life-section {
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+  background: radial-gradient(ellipse at 42% 38%, #e4e5f2a6, transparent 72%);
+}
+#life-title { scroll-margin-top: 1.4rem; }
+
+@media (max-width: 850px) {
+  .about { grid-template-columns: 1fr; gap: 2rem; }
+  .about-photo img { aspect-ratio: 1.7; }
+  .teaching-grid { gap: 1.4rem; }
+}
+@media (max-width: 640px) {
+  .about h2 { font-size: clamp(2.1rem, 8.25vw, 2.85rem); }
+  .about-photo img { aspect-ratio: 1.55; }
+  .teaching-grid, .sport { grid-template-columns: 1fr; }
+  .experience-academics .section-head { margin-bottom: 1.2rem; }
+  .experience-education { padding: .85rem; }
+  .sport-copy { order: -1; }
+  .sport h2 { font-size: clamp(2.65rem, 10.8vw, 3.7rem); }
+}

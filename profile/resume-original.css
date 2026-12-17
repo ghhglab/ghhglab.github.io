@@ -1,0 +1,1008 @@
+
+    :root {
+      --primary: #205a7e;
+      --primary-dark: #163f5b;
+      --primary-deep: #10344d;
+      --primary-light: #eaf3f8;
+      --accent: #c8232c;
+      --text: #20262b;
+      --secondary-text: #53616b;
+      --line: #cad9e3;
+      --paper: #ffffff;
+      --page-bg: #edf1f4;
+      --page-width: 210mm;
+      --page-height: 297mm;
+      --page-x: 11mm;
+      --section-gap: 2.8mm;
+      --date-width: 31mm;
+      --body-size: 9.7pt;
+      --small-size: 8.65pt;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--page-bg);
+      font-style: normal;
+    }
+
+    body {
+      min-width: 210mm;
+      margin: 0;
+      color: var(--text);
+      background: var(--page-bg);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC",
+        "Source Han Sans SC", Arial, sans-serif;
+      font-size: var(--body-size);
+      font-style: normal;
+      line-height: 1.46;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2 {
+      font-family: "KaiTi", "Kaiti SC", "STKaiti", "Noto Serif CJK SC", serif;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    .screen-toolbar {
+      width: var(--page-width);
+      margin: 18px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #61717c;
+      font-size: 13px;
+    }
+
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 5px;
+      padding: 10px 18px;
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 5px 14px rgba(32, 90, 126, 0.24);
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .print-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .print-button:focus-visible {
+      outline: 3px solid rgba(200, 35, 44, 0.32);
+      outline-offset: 3px;
+    }
+
+    .print-button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .resume-page {
+      position: relative;
+      width: var(--page-width);
+      height: var(--page-height);
+      margin: 0 auto 28px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 15px 48px rgba(34, 58, 73, 0.17);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .resume-page::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 2.4mm;
+      background: var(--primary);
+    }
+
+    .resume-page::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 26mm;
+      height: 3mm;
+      background: var(--accent);
+    }
+
+    /* 基本信息：将栏目与首页抬头合并，控制顶部高度。 */
+    .resume-header {
+      position: relative;
+      height: 47mm;
+      padding: 5.5mm calc(var(--page-x) + 33mm) 3.5mm var(--page-x);
+      background: linear-gradient(135deg, #eaf3f8 0%, #f5f9fb 35%, var(--paper) 72%);
+    }
+
+    .identity-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.4mm;
+      margin-bottom: 0.8mm;
+      color: var(--primary);
+      font-size: 8.2pt;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    .identity-kicker::before {
+      content: "";
+      width: 9mm;
+      height: 1.1mm;
+      background: var(--primary);
+    }
+
+    .identity-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4mm;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--primary-deep);
+      font-size: 24pt;
+      line-height: 1.06;
+      letter-spacing: 0.16em;
+      font-weight: 800;
+    }
+
+    .target-role {
+      padding-left: 4mm;
+      border-left: 1.1mm solid var(--accent);
+      color: var(--primary);
+      font-size: 11.5pt;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .target-role small {
+      display: block;
+      margin-bottom: 0.2mm;
+      color: var(--secondary-text);
+      font-size: 7.2pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 0.7mm 5mm;
+      margin: 1.8mm 0 0;
+      padding-top: 2mm;
+      border-top: 0.35mm solid var(--line);
+    }
+
+    .profile-item {
+      display: grid;
+      grid-template-columns: 14.5mm 1fr;
+      gap: 1.3mm;
+      min-width: 0;
+      line-height: 1.36;
+    }
+
+    .profile-item dt,
+    .profile-item dd {
+      margin: 0;
+    }
+
+    .profile-item dt {
+      color: var(--secondary-text);
+      font-size: 8.1pt;
+      font-weight: 600;
+    }
+
+    .profile-item dd {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .profile-item.wide {
+      grid-column: 1 / -1;
+      grid-template-columns: 14.5mm 1fr;
+    }
+
+    .school-mark {
+      position: absolute;
+      top: 2.4mm;
+      right: var(--page-x);
+      width: 40mm;
+      min-height: 13mm;
+      display: grid;
+      grid-template-columns: 10.5mm 1fr;
+      align-items: center;
+      gap: 1.6mm;
+      color: var(--primary-deep);
+      text-align: left;
+    }
+
+    .school-logo {
+      display: block;
+      width: 10.5mm;
+      height: 13mm;
+      object-fit: contain;
+    }
+
+    .school-wordmark {
+      min-width: 0;
+    }
+
+    .school-mark strong {
+      display: block;
+      font-family: SimSun, "Microsoft YaHei", sans-serif;
+      font-size: 7.8pt;
+      letter-spacing: 0.04em;
+      line-height: 1.18;
+      white-space: nowrap;
+    }
+
+    .school-mark small {
+      display: block;
+      margin-top: 0.4mm;
+      color: var(--secondary-text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.2pt;
+      letter-spacing: 0.035em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .id-photo-frame {
+      position: absolute;
+      z-index: 2;
+      top: 15.5mm;
+      right: var(--page-x);
+      width: 29mm;
+      height: 36mm;
+      padding: 0.9mm;
+      background: #fff;
+      border: 0.45mm solid var(--primary-dark);
+      box-shadow: 0 1.3mm 3.5mm rgba(18, 53, 76, 0.2);
+    }
+
+    .id-photo-frame::after {
+      content: "";
+      position: absolute;
+      right: -1.8mm;
+      bottom: -1.8mm;
+      width: 11mm;
+      height: 1.2mm;
+      background: var(--accent);
+    }
+
+    .id-photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .id-photo-frame > [data-preview] { height: 100%; }
+
+    .contact-bar {
+      position: relative;
+      z-index: 1;
+      height: 9mm;
+      padding: 0 calc(var(--page-x) + 34mm) 0 var(--page-x);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.9fr;
+      align-items: center;
+      color: #fff;
+      background: var(--primary);
+      font-size: 8pt;
+      font-weight: 650;
+      font-style: normal;
+    }
+
+    .contact-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 31mm;
+      width: 17mm;
+      height: 100%;
+      background: var(--accent);
+      clip-path: polygon(35% 0, 100% 0, 65% 100%, 0 100%);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .contact-item svg {
+      flex: 0 0 auto;
+      width: 4mm;
+      height: 4mm;
+      stroke: currentColor;
+    }
+
+    .resume-content {
+      padding: 4.2mm var(--page-x) 4.5mm;
+    }
+
+    .section + .section {
+      margin-top: var(--section-gap);
+    }
+
+    .section-title {
+      display: grid;
+      grid-template-columns: 7.8mm auto 1fr;
+      align-items: center;
+      gap: 2.1mm;
+      margin: 0 0 1.7mm;
+      color: var(--primary-dark);
+      font-size: 12.6pt;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title .title-icon {
+      display: grid;
+      place-items: center;
+      width: 7.8mm;
+      height: 7.8mm;
+      color: #fff;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    .section-title svg {
+      width: 4.2mm;
+      height: 4.2mm;
+      stroke: currentColor;
+    }
+
+    .section-title .title-line {
+      height: 0.45mm;
+      margin-left: 1.5mm;
+      background: linear-gradient(90deg, var(--primary) 0 72%, var(--line) 72% 100%);
+    }
+
+    .professional-card {
+      display: grid;
+      grid-template-columns: var(--date-width) 1fr;
+      gap: 3mm;
+      padding: 2.5mm 3.2mm;
+      border-left: 1.1mm solid var(--primary);
+      background: #f8fafb;
+    }
+
+    .date-block {
+      color: var(--primary-dark);
+      font-size: 8.25pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .professional-main {
+      min-width: 0;
+    }
+
+    .professional-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 5mm;
+      color: var(--primary-dark);
+      font-size: 10pt;
+      font-weight: 800;
+    }
+
+    .professional-heading .degree {
+      color: var(--text);
+      font-size: 9pt;
+      white-space: nowrap;
+    }
+
+    .courses {
+      margin-top: 1mm;
+      color: #3f4b54;
+      font-size: var(--small-size);
+      line-height: 1.45;
+    }
+
+    .courses strong {
+      color: var(--primary-dark);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--date-width) 1fr;
+      gap: 1.2mm 2.5mm;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 1.5mm;
+      bottom: 1.5mm;
+      left: calc(var(--date-width) + 0.7mm);
+      width: 0.35mm;
+      background: var(--line);
+    }
+
+    .timeline-date {
+      color: var(--primary-dark);
+      font-size: 8.1pt;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .timeline-entry {
+      position: relative;
+      padding-left: 3.2mm;
+      min-width: 0;
+      line-height: 1.38;
+    }
+
+    .timeline-entry::before {
+      content: "";
+      position: absolute;
+      top: 1.55mm;
+      left: -0.72mm;
+      width: 1.8mm;
+      height: 1.8mm;
+      border: 0.4mm solid var(--primary);
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .timeline-entry strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .timeline-entry .note {
+      color: var(--secondary-text);
+      font-size: 8pt;
+    }
+
+    .award-list {
+      display: grid;
+      gap: 0.7mm;
+    }
+
+    .award-item {
+      display: grid;
+      grid-template-columns: 20mm 1fr auto;
+      gap: 2.3mm;
+      align-items: baseline;
+      padding: 0.8mm 1.2mm;
+      border-bottom: 0.25mm solid #e7edf1;
+      line-height: 1.3;
+    }
+
+    .award-item:last-child {
+      border-bottom: 0;
+    }
+
+    .award-tag {
+      color: var(--primary);
+      font-size: 7.9pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .award-name {
+      min-width: 0;
+      font-size: 8.7pt;
+    }
+
+    .award-result {
+      color: var(--accent);
+      font-size: 8.7pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .award-link {
+      margin-left: 1.4mm;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 7.5pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .award-link:hover,
+    .award-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 1.7mm;
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: var(--date-width) 1fr;
+      gap: 2.5mm;
+      align-items: start;
+      padding-left: 1.6mm;
+      border-left: 0.55mm solid var(--line);
+    }
+
+    .experience-item.is-priority {
+      border-left-color: var(--accent);
+    }
+
+    .experience-role {
+      font-size: 8.7pt;
+      line-height: 1.32;
+    }
+
+    .experience-role strong {
+      color: var(--primary-dark);
+      font-size: 9pt;
+      font-weight: 800;
+    }
+
+    .experience-role .organization {
+      color: var(--secondary-text);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2mm 3mm;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 22mm 1fr;
+      gap: 2mm;
+      align-items: start;
+      padding: 1.2mm 1.5mm;
+      background: #f5f8fa;
+      line-height: 1.35;
+    }
+
+    .skill-row.specialty,
+    .skill-row.sports {
+      grid-column: 1 / -1;
+    }
+
+    .skill-row.specialty {
+      border-left: 0.8mm solid var(--accent);
+    }
+
+    .skill-row.sports {
+      border-left: 0.8mm solid var(--primary);
+    }
+
+    .skill-label {
+      color: var(--primary-dark);
+      font-size: 8.1pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .skill-copy {
+      font-size: 8.45pt;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .strong-blue {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .certificate-page {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      padding: 10mm 11mm 8mm;
+      background: var(--paper);
+    }
+
+    .certificate-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 4mm;
+      padding-bottom: 3mm;
+      border-bottom: 0.45mm solid var(--line);
+    }
+
+    .certificate-kicker {
+      color: var(--primary);
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    .certificate-header h2 {
+      margin: 0.8mm 0 0;
+      color: var(--primary-deep);
+      font-size: 16pt;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+    }
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4mm 4mm;
+      flex: 1;
+      align-content: start;
+    }
+
+    .certificate-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 102mm;
+      margin: 0;
+      padding: 2.4mm;
+      background: rgba(255, 255, 255, 0.96);
+      border: 0.35mm solid var(--line);
+      border-top: 1mm solid var(--primary);
+      box-shadow: 0 1.5mm 4mm rgba(18, 53, 76, 0.1);
+    }
+
+    .certificate-card:nth-child(2n) {
+      border-top-color: var(--accent);
+    }
+
+    /* 六图页：缩小卡片高度以容纳三行 */
+    .certificate-page.compact-grid .certificate-card {
+      height: 78mm;
+    }
+
+    /* 语言成绩页：两张成绩单占上半页，索邦证明与上课照平分下半页 */
+    .certificate-page.language-page .certificate-card {
+      height: 140mm;
+    }
+
+    .certificate-page.language-page .certificate-card.compact {
+      height: 96mm;
+    }
+
+    /* 横版扫描件在竖卡片内垂直居中 */
+    .certificate-card.center-vert {
+      justify-content: center;
+    }
+
+    /* 四图大卡页：利用页面余量放大证书 */
+    .certificate-page.tall-grid .certificate-card {
+      height: 112mm;
+    }
+
+    .certificate-card figcaption {
+      min-height: 8mm;
+      color: var(--primary-dark);
+      font-size: 7.8pt;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .certificate-frame {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.2mm;
+      background: #f5f8fa;
+      border: 0.25mm solid #e3ebf0;
+      overflow: hidden;
+    }
+
+    .certificate-frame img {
+      display: block;
+      position: absolute;
+      inset: 1.2mm;
+      margin: auto;
+      width: auto;
+      height: auto;
+      max-width: calc(100% - 2.4mm);
+      max-height: calc(100% - 2.4mm);
+      object-fit: contain;
+      object-position: center;
+    }
+
+    /* 实景照片：等比裁切铺满画框 */
+    .certificate-frame.is-photo img {
+      width: calc(100% - 2.4mm);
+      height: calc(100% - 2.4mm);
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+    }
+
+    /* 纯白扫描件：画框贴合图片，去掉多余边框与留白 */
+    .certificate-frame.is-plain {
+      flex: 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: #fff;
+    }
+
+    .certificate-frame.is-plain img {
+      position: static;
+      width: 100%;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+    }
+
+    .certificate-frame.is-photo.pos-right img {
+      object-position: 74% center;
+    }
+
+    .certificate-footer {
+      color: var(--secondary-text);
+      font-size: 7.5pt;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .courseware-page {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      padding: 10mm 11mm 8mm;
+      background: var(--paper);
+    }
+
+    .courseware-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 4mm;
+      padding-bottom: 3mm;
+      border-bottom: 0.45mm solid var(--line);
+    }
+
+    .courseware-kicker {
+      color: var(--primary);
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    .courseware-header h2 {
+      margin: 0.8mm 0 0;
+      color: var(--primary-deep);
+      font-size: 16pt;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+    }
+
+    .courseware-note {
+      color: var(--secondary-text);
+      font-size: 7.5pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .courseware-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4mm;
+      flex: 1;
+      align-content: start;
+    }
+
+    .courseware-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 68mm;
+      margin: 0;
+      padding: 2.4mm;
+      background: rgba(255, 255, 255, 0.96);
+      border: 0.35mm solid var(--line);
+      border-top: 1mm solid var(--primary);
+      box-shadow: 0 1.5mm 4mm rgba(18, 53, 76, 0.1);
+    }
+
+    .courseware-card:nth-child(2n) {
+      border-top-color: var(--accent);
+    }
+
+    .courseware-card figcaption {
+      min-height: 7mm;
+      color: var(--primary-dark);
+      font-size: 7.8pt;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .courseware-frame {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.2mm;
+      background: #f5f8fa;
+      border: 0.25mm solid #e3ebf0;
+      overflow: hidden;
+    }
+
+    .courseware-frame img {
+      display: block;
+      position: absolute;
+      inset: 1.2mm;
+      margin: auto;
+      width: auto;
+      height: auto;
+      max-width: calc(100% - 2.4mm);
+      max-height: calc(100% - 2.4mm);
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .certificate-frame > [data-preview], .courseware-frame > [data-preview] {
+      position: absolute;
+      inset: 0;
+    }
+
+    .certificate-frame.is-plain > [data-preview] { position: static; width: 100%; }
+    .certificate-frame > [data-preview]:focus-visible,
+    .courseware-frame > [data-preview]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    .courseware-footer {
+      color: var(--secondary-text);
+      font-size: 7.5pt;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+
+      .screen-toolbar {
+        display: none !important;
+      }
+
+      .resume-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .certificate-page {
+        break-before: page;
+        page-break-before: always;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .courseware-page {
+        break-before: page;
+        page-break-before: always;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .award-link {
+        color: var(--primary);
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .screen-toolbar,
+      .resume-page {
+        margin-left: 14px;
+        margin-right: 14px;
+      }
+    }
+  
+.screen-toolbar .portfolio-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .35rem .95rem;
+  color: #fff;
+  background: var(--primary-dark);
+  border-radius: .4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.screen-toolbar a.print-button { display: inline-block; text-decoration: none; }
+.screen-toolbar a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.screen-toolbar .portfolio-back:hover { background: var(--primary-deep); }
+.contact-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: .5rem var(--page-x); border-block: 1px solid var(--line); background: #f2f7fa; }
+.contact-links > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .35rem; min-width: 0; }
+.contact-links dt { color: var(--secondary-text); font-weight: 600; }
+.contact-links dd { margin: 0; overflow-wrap: anywhere; }
+.contact-links a { color: var(--primary-deep); text-underline-offset: .14em; }
+@media screen {
+  html { background: linear-gradient(138deg, #dce7ee, #eff3f6 50%, #dbe5ef); }
+  body { background: transparent; }
+  .resume-page, .certificate-page, .courseware-page { background: linear-gradient(145deg, #fff, #f3f8fb); }
+  .resume-header { background: linear-gradient(125deg, #dcebf5, #f4f8fb 56%, #fff); }
+  .screen-toolbar {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    padding: .5rem .65rem;
+    background: linear-gradient(125deg, #f8fcff, #e2ecf5);
+    border: 1px solid #bfd0dd;
+    border-radius: .85rem;
+    box-shadow: 0 5px 15px #173c5418;
+  }
+  .contact-links, .professional-card, .skill-row, .certificate-frame, .courseware-frame {
+    background: linear-gradient(135deg, #f8fbfd, #e9f1f7);
+  }
+  .screen-toolbar .portfolio-back {
+    background: linear-gradient(145deg, var(--primary), var(--primary-deep));
+  }
+  .screen-toolbar .portfolio-back:hover { background: linear-gradient(145deg, var(--primary-dark), var(--primary-deep)); }
+  .screen-toolbar .print-button { background: linear-gradient(145deg, #2b6388, var(--primary-dark)); }
+  .screen-toolbar .print-button:hover { background: linear-gradient(145deg, var(--primary-dark), var(--primary-deep)); }
+}
+@media screen and (max-width: 860px) {
+  body { min-width: 0; }
+  .resume-page, .screen-toolbar { width: min(100% - 28px, 210mm); height: auto; min-height: 0; margin-inline: auto; }
+  .resume-header { height: auto; min-height: 40mm; }
+  .screen-toolbar { display: flex; gap: .4rem; justify-content: space-between; }
+  .certificate-page, .courseware-page { overflow: visible; }
+}
+@media screen and (max-width: 590px) {
+  :root { --page-x: 4mm; --date-width: 26mm; }
+  .resume-header { min-height: 46mm; padding-right: 28mm; }
+  .school-mark { width: 33mm; grid-template-columns: 8mm 1fr; }
+  .school-logo { width: 8mm; }
+  .id-photo-frame { top: 16mm; width: 21mm; height: 27mm; margin: 0; }
+  .profile-grid, .skill-grid { grid-template-columns: minmax(0,1fr); }
+  .professional-card { grid-template-columns: 1fr; gap: 1mm; }
+  .professional-heading { flex-wrap: wrap; justify-content: flex-start; gap: .25rem .65rem; }
+  .award-item { grid-template-columns: 17mm minmax(0,1fr) auto; }
+  .award-item, .experience-item { font-size: .91em; }
+}

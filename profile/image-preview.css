@@ -1,0 +1,23 @@
+a[data-preview]:has(img) { display: block; cursor: zoom-in; }
+
+.preview {
+  width: min(73rem, calc(100% - 1.8rem));
+  max-height: 95dvh;
+  margin: auto;
+  padding: .75rem;
+  border: 0;
+  border-radius: var(--frame-radius, .9rem);
+  background: var(--panel-gradient, var(--paper));
+  color: var(--ink, var(--text));
+}
+.preview::backdrop { background: #18191ddd; }
+.preview-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin: 0 0 .55rem .3rem; }
+.preview-head h2 { margin: 0; font-size: 1rem; }
+.close-preview { flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); background: transparent; color: inherit; font: 1.65rem/1 system-ui; cursor: pointer; }
+.close-preview:focus-visible { outline: 2px solid var(--accent, #4844ce); outline-offset: 2px; }
+.preview img { display: block; width: 100%; height: auto; max-height: calc(95dvh - 5rem); object-fit: contain; }
+body:has(.preview[open]) { overflow: hidden; }
+
+@media print {
+  .preview { display: none; }
+}
