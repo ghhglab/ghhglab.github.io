@@ -115,11 +115,31 @@
   .teaching-grid { gap: 1.4rem; }
 }
 @media (max-width: 640px) {
-  .about h2 { font-size: clamp(2.1rem, 8.25vw, 2.85rem); }
+  :root { --section: clamp(2.8rem, 9vw, 4rem); --gutter: clamp(.95rem, 4.6vw, 1.65rem); }
+  .section h2, .sport h2 { font-size: clamp(1.95rem, 7.8vw, 2.7rem); line-height: 1.16; }
+  .section-head { margin-bottom: 1.3rem; }
+  .chapter-topic { margin-bottom: .55rem; }
+  .about-section { margin-top: 1.3rem; }
   .about-photo img { aspect-ratio: 1.55; }
-  .teaching-grid, .sport { grid-template-columns: 1fr; }
+  .about, .teaching-grid, .experience-grid, .sport { grid-template-columns: minmax(0,1fr); gap: 1.2rem; }
+  .evidence { margin-top: 1rem; }
+  .evidence a { min-height: 3.6rem; }
+  .story summary { grid-template-columns: minmax(0,1fr) 2rem; align-items: center; gap: .2rem .65rem; min-height: 0; padding: .75rem .15rem; }
+  .story-date { grid-column: 1; grid-row: 1; }
+  .story-name { grid-column: 1; grid-row: 2; }
+  .story-marker { grid-column: 2; grid-row: 1 / 3; }
+  .story p { padding-right: 0; }
   .experience-academics .section-head { margin-bottom: 1.2rem; }
   .experience-education { padding: .85rem; }
+  .award-card .proof-gallery { grid-template-columns: minmax(0,1fr); }
+  .award-card .proof-gallery img { height: clamp(7.5rem, 34vw, 11rem); }
+  .language-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .sport-copy { order: -1; }
-  .sport h2 { font-size: clamp(2.65rem, 10.8vw, 3.7rem); }
+  .life-section { padding-top: 2.2rem; }
+  .life-group + .life-group { margin-top: 1.7rem; }
+  .contact-inner { padding-top: 2.7rem; }
+  .footer-bottom { margin-top: 1.6rem; }
+}
+@media (max-width: 350px) {
+  .hero-actions, .footer-actions { grid-template-columns: minmax(0,1fr); }
 }

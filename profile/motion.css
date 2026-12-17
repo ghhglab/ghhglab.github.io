@@ -21,17 +21,11 @@
 }
 .hero-photo {
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 27%);
 }
 .hero-photo img {
   translate: 0 var(--portrait-offset, 0px);
-  filter: grayscale(.24) brightness(.97);
+  filter: drop-shadow(.4rem 1rem 1.7rem #11121b6b);
   animation-duration: 770ms;
-}
-.hero-photo::after {
-  background:
-    linear-gradient(90deg,#20232c 0%,#20232ce8 7%,#20232c35 40%,transparent 68%),
-    linear-gradient(0deg,#141620e3 0%,#1d202744 33%,transparent 64%,#18192350 100%);
 }
 .hero-copy { animation: none; }
 .hero-name-glyphs { display: inline-flex; padding-inline: .035em; }
@@ -54,9 +48,6 @@
   translate: var(--name-offset, 0px);
   transform: translateX(2vw);
   animation: name-drift 780ms var(--motion-ease) both;
-}
-.hero-nameband span:nth-child(2) {
-  color: #e0dcff9c;
 }
 
 :where([data-light-field]) {
@@ -132,15 +123,9 @@
 .hero .button, .launch-course { box-shadow: inset 0 1px #ffffff37; }
 .preview[open] { animation: page-arrive 260ms cubic-bezier(.16,1,.3,1) both; }
 
-@media (max-width: 860px) {
-  .hero-photo::after {
-    background: linear-gradient(90deg,#20232c 0%,#20232cba 26%,transparent 76%),linear-gradient(0deg,#171923dd,transparent 62%);
-  }
-}
 @media (max-width: 640px) {
-  .hero-nameband { font-size: clamp(4rem,16.5vw,6.2rem); }
-  .hero-photo { mask-image: linear-gradient(#000 76%, transparent); }
-  .hero-photo::after { background: linear-gradient(0deg,#20232c 0%,#20232cf0 15%,#20232c3b 47%,transparent 75%,#20232c56 100%); }
+  .hero-photo { mask-image: linear-gradient(#000 83%, transparent); }
+  .hero-photo img { translate: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
