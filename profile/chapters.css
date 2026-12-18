@@ -77,6 +77,108 @@
 .experience-honors { border-top: 1px solid #acbfc8; }
 .works .chapter-topic { color: var(--light-accent); }
 
+.ai-practice {
+  --chapter-accent: #504596;
+  background: radial-gradient(ellipse at 80% 48%, #e5e4ff 0%, transparent 58%), #f8f6f1;
+}
+.ai-practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+}
+.ai-practice h2 { margin: 0; color: #27233f; }
+.ai-practice-copy > p {
+  max-width: 33rem;
+  margin-top: clamp(1rem, 2vw, 1.7rem);
+  color: #49455a;
+  line-height: 1.9;
+}
+.ai-practice-uses { max-width: 33rem; margin: 1.7rem 0 0; border-top: 1px solid #c5bfd8; }
+.ai-practice-uses > div { display: grid; grid-template-columns: 3em 1fr; gap: .8rem; padding: .65rem 0; border-bottom: 1px solid #c5bfd8; }
+.ai-practice-uses dt { color: #504596; font-weight: 700; }
+.ai-practice-uses dd { margin: 0; }
+.ai-orbit {
+  width: min(100%, 32rem);
+  margin-inline: auto;
+}
+.ai-orbit-stage {
+  --orbit-turn: 0deg;
+  --orbit-duration: 160ms;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ai-orbit-stage::before, .ai-orbit-stage::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #a69bbc;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ai-orbit-stage::before { inset: 14%; }
+.ai-orbit-stage::after { inset: 22%; border-style: dashed; opacity: .6; }
+.ai-orbit-core {
+  display: grid;
+  grid-auto-flow: column;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  gap: .28em;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #302757;
+  box-shadow: 0 1rem 2.6rem #4c3c7333;
+  color: #fff;
+  font-size: clamp(.95rem, 2.3vw, 1.7rem);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.ai-orbit-core span { color: #c6bbf8; }
+.ai-orbit-ring {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: rotate(var(--orbit-turn));
+  transition: transform var(--orbit-duration) ease-out;
+}
+.ai-orbit-slot {
+  --slot: 0turn;
+  position: absolute;
+  top: calc(50% - cos(var(--slot)) * 36%);
+  left: calc(50% + sin(var(--slot)) * 36%);
+}
+.ai-orbit-slot:nth-child(2) { --slot: calc(1turn / 7); }
+.ai-orbit-slot:nth-child(3) { --slot: calc(2turn / 7); }
+.ai-orbit-slot:nth-child(4) { --slot: calc(3turn / 7); }
+.ai-orbit-slot:nth-child(5) { --slot: calc(4turn / 7); }
+.ai-orbit-slot:nth-child(6) { --slot: calc(5turn / 7); }
+.ai-orbit-slot:nth-child(7) { --slot: calc(6turn / 7); }
+.ai-orbit-tool {
+  display: grid;
+  justify-items: center;
+  gap: .24rem;
+  width: clamp(3.7rem, 6.4vw, 5.75rem);
+  padding: .53rem .1rem .39rem;
+  border: 1px solid #d4cee8;
+  border-radius: .85rem;
+  background: #fff;
+  box-shadow: 0 .4rem 1.2rem #4a397322;
+  color: #302940;
+  font-size: clamp(.59rem, 1.1vw, .79rem);
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(calc(0deg - var(--orbit-turn)));
+  transition: transform var(--orbit-duration) ease-out;
+}
+.ai-orbit-tool img { width: clamp(1.55rem, 3.2vw, 2.8rem); height: auto; aspect-ratio: 1; object-fit: contain; }
+
 .sport-section {
   --chapter-accent: #cfdebd;
   background:
@@ -110,9 +212,14 @@
 }
 
 @media (max-width: 850px) {
+  .ai-practice-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .ai-orbit { width: min(100%, 25rem); }
   .about { grid-template-columns: 1fr; gap: 2rem; }
   .about-photo img { aspect-ratio: 1.7; }
   .teaching-grid { gap: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-orbit-ring, .ai-orbit-tool { transition: none; }
 }
 @media (max-width: 640px) {
   :root { --section: clamp(2.8rem, 9vw, 4rem); --gutter: clamp(.95rem, 4.6vw, 1.65rem); }

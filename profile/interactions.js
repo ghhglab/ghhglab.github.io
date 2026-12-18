@@ -52,6 +52,38 @@ if (menu) {
   });
 }
 
+const orbitStage = document.querySelector('[data-orbit-stage]');
+if (orbitStage) {
+  let lastAngle;
+  let rotation = 0;
+  const resetAngle = () => {
+    lastAngle = undefined;
+  };
+
+  orbitStage.addEventListener('pointermove', (event) => {
+    if (motion.matches || event.pointerType !== 'mouse') return;
+    const { left, top, width, height } = orbitStage.getBoundingClientRect();
+    const x = event.clientX - left - width / 2;
+    const y = event.clientY - top - height / 2;
+    const radius = Math.hypot(x, y) / width;
+    if (radius < .19 || radius > .52) {
+      resetAngle();
+      return;
+    }
+
+    const angle = Math.atan2(y, x);
+    if (lastAngle !== undefined) {
+      const delta = angle - lastAngle;
+      // Take the short path across the -π/π boundary.
+      rotation += Math.atan2(Math.sin(delta), Math.cos(delta)) * .4;
+      orbitStage.style.setProperty('--orbit-turn', `${rotation}rad`);
+    }
+    lastAngle = angle;
+  });
+  orbitStage.addEventListener('pointerleave', resetAngle);
+  motion.addEventListener('change', resetAngle);
+}
+
 for (const button of document.querySelectorAll('[data-magnet]')) {
   const reset = () => { button.style.translate = ''; };
   button.addEventListener('pointermove', (event) => {
