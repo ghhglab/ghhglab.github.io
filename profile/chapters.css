@@ -104,7 +104,6 @@
 }
 .ai-orbit-stage {
   --orbit-turn: 0deg;
-  --orbit-duration: 160ms;
   position: relative;
   display: grid;
   place-items: center;
@@ -145,7 +144,6 @@
   padding: 0;
   list-style: none;
   transform: rotate(var(--orbit-turn));
-  transition: transform var(--orbit-duration) ease-out;
 }
 .ai-orbit-slot {
   --slot: 0turn;
@@ -175,7 +173,6 @@
   line-height: 1.35;
   white-space: nowrap;
   transform: translate(-50%, -50%) rotate(calc(0deg - var(--orbit-turn)));
-  transition: transform var(--orbit-duration) ease-out;
 }
 .ai-orbit-tool img { width: clamp(1.55rem, 3.2vw, 2.8rem); height: auto; aspect-ratio: 1; object-fit: contain; }
 
@@ -217,9 +214,6 @@
   .about { grid-template-columns: 1fr; gap: 2rem; }
   .about-photo img { aspect-ratio: 1.7; }
   .teaching-grid { gap: 1.4rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ai-orbit-ring, .ai-orbit-tool { transition: none; }
 }
 @media (max-width: 640px) {
   :root { --section: clamp(2.8rem, 9vw, 4rem); --gutter: clamp(.95rem, 4.6vw, 1.65rem); }

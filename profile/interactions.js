@@ -54,19 +54,53 @@ if (menu) {
 
 const orbitStage = document.querySelector('[data-orbit-stage]');
 if (orbitStage) {
+  const idleSpeed = Math.PI * 2 / 90000;
   let lastAngle;
   let rotation = 0;
+  let direction = 1;
+  let pendingTurn = 0;
+  let previousTime;
+  let frame;
+  let visible = false;
+
+  const animateOrbit = (time) => {
+    const elapsed = Math.min(time - (previousTime ?? time), 32);
+    previousTime = time;
+    const assistedTurn = pendingTurn * (1 - Math.exp(-elapsed / 65));
+    pendingTurn -= assistedTurn;
+    rotation += direction * idleSpeed * elapsed + assistedTurn;
+    orbitStage.style.setProperty('--orbit-turn', `${rotation}rad`);
+    frame = requestAnimationFrame(animateOrbit);
+  };
+
+  const syncOrbit = () => {
+    if (visible && !motion.matches) {
+      frame ??= requestAnimationFrame(animateOrbit);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = undefined;
+      previousTime = undefined;
+      lastAngle = undefined;
+      pendingTurn = 0;
+    }
+  };
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncOrbit();
+  }).observe(orbitStage);
+
   const resetAngle = () => {
     lastAngle = undefined;
   };
 
-  orbitStage.addEventListener('pointermove', (event) => {
-    if (motion.matches || event.pointerType !== 'mouse') return;
+  window.addEventListener('pointermove', (event) => {
+    if (!visible || motion.matches || event.pointerType !== 'mouse') return;
     const { left, top, width, height } = orbitStage.getBoundingClientRect();
     const x = event.clientX - left - width / 2;
     const y = event.clientY - top - height / 2;
     const radius = Math.hypot(x, y) / width;
-    if (radius < .19 || radius > .52) {
+    if (radius < .13 || radius > 1.14) {
       resetAngle();
       return;
     }
@@ -75,13 +109,18 @@ if (orbitStage) {
     if (lastAngle !== undefined) {
       const delta = angle - lastAngle;
       // Take the short path across the -π/π boundary.
-      rotation += Math.atan2(Math.sin(delta), Math.cos(delta)) * .4;
-      orbitStage.style.setProperty('--orbit-turn', `${rotation}rad`);
+      const movement = Math.atan2(Math.sin(delta), Math.cos(delta));
+      if (Math.abs(movement) > .001) {
+        const nextDirection = Math.sign(movement);
+        if (nextDirection !== direction) pendingTurn = 0;
+        direction = nextDirection;
+        pendingTurn += movement * .4;
+      }
     }
     lastAngle = angle;
-  });
-  orbitStage.addEventListener('pointerleave', resetAngle);
-  motion.addEventListener('change', resetAngle);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', resetAngle);
+  motion.addEventListener('change', syncOrbit);
 }
 
 for (const button of document.querySelectorAll('[data-magnet]')) {
